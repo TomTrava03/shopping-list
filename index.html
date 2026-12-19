@@ -42,6 +42,10 @@ button:disabled{opacity:.4;cursor:default}
 .top{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 14px) 20px 12px;
   background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 h1{font-size:34px;font-weight:800;margin:0;letter-spacing:.005em}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.menu-btn{width:44px;height:44px;margin-right:-10px;border-radius:50%;display:grid;place-items:center;color:var(--accent)}
+.menu-btn .ic{width:28px;height:28px;stroke-width:2.3}
+.menu-btn:active{background:var(--fill)}
 .summary{color:var(--sec);font-size:15px;margin-top:2px;font-weight:500}
 .progress{height:6px;border-radius:3px;background:var(--fill);margin-top:10px;overflow:hidden}
 #bar{height:100%;width:0;background:var(--green);border-radius:3px;transition:width .35s ease}
@@ -53,15 +57,18 @@ main{padding:0 16px}
 .sec-title .n{font-weight:600;text-transform:none;font-variant-numeric:tabular-nums}
 .group{background:var(--card);border-radius:16px;list-style:none;margin:0;padding:0;overflow:hidden}
 .row,.arow,.trow{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px 6px 14px;position:relative}
-.row+.row::before,.arow+.arow::before,.trow+.trow::before{content:"";position:absolute;top:0;right:0;left:52px;height:1px;
+.row+.row::before,.arow+.arow::before,.trow+.trow::before,.srow+.srow::before{content:"";position:absolute;top:0;right:0;left:54px;height:1px;
   background:var(--sep);transform:scaleY(.5);transform-origin:top}
 .arow+.arow::before,.trow+.trow::before{left:16px}
-.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--ter);display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s}
-.check .ic{width:16px;height:16px;color:#fff;opacity:0;stroke-width:3.2}
-.done .check{background:var(--green);border-color:var(--green)}
-.done .check .ic{opacity:1}
+.srow+.srow::before{left:82px}
+.row{padding-left:4px;gap:6px}
+.check{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--ter);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.dot .ic{width:16px;height:16px;color:#fff;opacity:0;stroke-width:3.2}
+.done .dot{background:var(--green);border-color:var(--green)}
+.done .dot .ic{opacity:1}
 .name{flex:1;min-width:0;overflow-wrap:anywhere;padding:8px 0;font-weight:500}
-.row .name{cursor:pointer}
+.row .name{cursor:pointer;padding:14px 0}
 .done .name{color:var(--sec);text-decoration:line-through;text-decoration-thickness:1.5px}
 .stepper{display:flex;align-items:center;background:var(--fill);border-radius:999px;flex:none}
 .stepper button{width:38px;height:34px;display:grid;place-items:center;color:var(--accent)}
@@ -151,6 +158,34 @@ main{padding:0 16px}
 .btns button{flex:1;padding:14px;color:var(--accent);font-size:17px;font-weight:500}
 .btns button+button{font-weight:800;box-shadow:-.5px 0 0 var(--sep)}
 
+/* Menu ☰ */
+.overlay.clear{background:transparent}
+.popmenu{position:absolute;right:12px;min-width:240px;background:var(--card2);border-radius:16px;overflow:hidden;
+  box-shadow:0 12px 40px rgba(0,0,0,.28);transform:scale(.5);transform-origin:top right;opacity:0;transition:transform .22s cubic-bezier(.2,.85,.25,1),opacity .18s}
+.overlay.open .popmenu{transform:none;opacity:1}
+.popmenu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:14px 16px;font-size:17px;font-weight:600;text-align:left}
+.popmenu button+button{box-shadow:0 -.5px 0 var(--sep)}
+.popmenu .ic{color:var(--accent);width:22px;height:22px}
+.popmenu small{display:block;font-size:13px;font-weight:500;color:var(--sec);margin-top:1px}
+.popmenu .gap{height:8px;background:var(--fill)}
+
+/* Gestione sezioni */
+.hint{margin:2px 6px 14px;font-size:14px;color:var(--sec)}
+.srow{display:flex;align-items:center;gap:2px;min-height:60px;padding:4px 6px 4px 0;position:relative;background:var(--card);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.handle{width:44px;height:52px;display:grid;place-items:center;color:var(--ter);touch-action:none;cursor:grab;flex:none}
+.sicon{font-size:22px;width:32px;text-align:center;flex:none}
+.srow .name{cursor:pointer;padding:6px 4px 6px 6px}
+.srow .name small{display:block;font-size:13px;color:var(--sec);font-weight:500;margin-top:2px}
+.tool{width:42px;height:42px;display:grid;place-items:center;color:var(--accent);flex:none;border-radius:50%}
+.tool .ic{width:22px;height:22px}
+.tool.del{color:var(--red)}
+.srow.off .name,.srow.off .sicon{opacity:.45}
+.srow.off .tool.eye{color:var(--sec)}
+.srow.dragging{z-index:3;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.srow.dragging::before,.srow.dragging+.srow::before{display:none}
+.srow.dragging .handle{cursor:grabbing;color:var(--accent)}
+
 .toast{position:fixed;z-index:40;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 164px);display:flex;align-items:center;justify-content:space-between;gap:12px;
   background:#2c2c2e;color:#fff;border-radius:16px;padding:14px 18px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);
   opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s}
@@ -161,7 +196,7 @@ main{padding:0 16px}
 </head>
 <body>
 <header class="top">
-  <h1>Spesa</h1>
+  <div class="title-row"><h1>Spesa</h1><button class="menu-btn" id="btnMenu" aria-label="Menu"></button></div>
   <div class="summary" id="summary"></div>
   <div class="progress"><div id="bar"></div></div>
 </header>
@@ -175,6 +210,7 @@ main{padding:0 16px}
   <button id="btnTpl"></button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" hidden>
 
 <script>
 /* ---------- Catalogo iniziale (puoi aggiungere altro dall'app) ---------- */
@@ -217,29 +253,60 @@ const P = {
   bookmark:'<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/><path d="M12 7v6M9 10h6"/>',
   folder:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', chev:'<path d="M9 5l7 7-7 7"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  export:'<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+  import:'<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+  sections:'<rect x="3.5" y="4" width="17" height="6" rx="2"/><rect x="3.5" y="14" width="17" height="6" rx="2"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.9 0 3.6-.6 5-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
 };
 const ic = (k, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
 const plural = (n, one, many) => `${n} ${n===1?one:many}`;
 
 /* ---------- Dati (salvati sul telefono) ---------- */
 const KEY = 'spesa.v1';
+// Porta qualsiasi dato salvato (anche di versioni vecchie o da un file di backup) al formato attuale
+function normalize(s){
+  s = s && typeof s === 'object' ? s : {};
+  const arr = v => Array.isArray(v) ? v : [];
+  const str = v => typeof v === 'string' ? v.trim() : '';
+  const qty = v => Math.max(1, parseInt(v, 10) || 1);
+  let catalog = Array.isArray(s.catalog) ? s.catalog : null;
+  if (!catalog){
+    // Prima apertura (o dati della versione precedente): copia il catalogo iniziale + le sezioni/prodotti creati
+    catalog = CATALOG.map(c => ({id:c.id, name:c.name, icon:c.icon, hidden:false, items:[...c.items]}));
+    for (const sec of arr(s.sections)) catalog.push({id:sec.id, name:sec.name, icon:sec.icon || '🏷️', hidden:false, items:[]});
+    for (const it of arr(s.items)){
+      const c = catalog.find(x => x.id === it.sec);
+      if (c && !c.items.some(n => norm(n) === norm(it.name))) c.items.push(it.name);
+    }
+  }
+  return {
+    list: arr(s.list).filter(i => i && str(i.name)).map(i => ({id:String(i.id || uid()), name:str(i.name), sec:String(i.sec || 'altro'), qty:qty(i.qty), done:!!i.done})),
+    templates: arr(s.templates).filter(t => t && str(t.name)).map(t => ({id:String(t.id || uid()), name:str(t.name), updated:+t.updated || Date.now(),
+      items: arr(t.items).filter(i => i && str(i.name)).map(i => ({name:str(i.name), sec:String(i.sec || 'altro'), qty:qty(i.qty)}))})),
+    catalog: catalog.filter(c => c && c.id && str(c.name)).map(c => ({id:String(c.id), name:str(c.name), icon:str(c.icon) || '🏷️', hidden:!!c.hidden,
+      items: arr(c.items).map(str).filter(Boolean)})),
+    lastBackup: +s.lastBackup || 0,
+  };
+}
 function load(){
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
-  s = s && typeof s === 'object' ? s : {};
-  const arr = v => Array.isArray(v) ? v : [];
-  return {list:arr(s.list), templates:arr(s.templates), sections:arr(s.sections), items:arr(s.items)};
+  return normalize(s);
 }
 let S = load();
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) { toast('Impossibile salvare i dati'); }
 }
-const allSections = () => [...CATALOG.map(({id,name,icon}) => ({id,name,icon})), ...S.sections];
-const sectionById = id => allSections().find(s => s.id === id) || {id:'altro', name:'Altro', icon:'🏷️'};
-function catalogItems(secId){
-  const base = CATALOG.find(c => c.id === secId)?.items || [];
-  const extra = S.items.filter(i => i.sec === secId).map(i => i.name);
-  return [...new Set([...base, ...extra])].sort(collator.compare);
+const allSections = () => S.catalog;
+const visibleSections = () => S.catalog.filter(s => !s.hidden);
+const sectionById = id => S.catalog.find(s => s.id === id) || {id:'altro', name:'Altro', icon:'🏷️', items:[]};
+const catalogItems = secId => [...(S.catalog.find(s => s.id === secId)?.items || [])].sort(collator.compare);
+function findInCatalog(name){
+  const n = norm(name);
+  for (const s of S.catalog){ const hit = s.items.find(x => norm(x) === n); if (hit) return {name:hit, sec:s.id}; }
+  return null;
 }
 const findInList = name => { const n = norm(name); return S.list.find(i => norm(i.name) === n); };
 const snapshot = () => S.list.map(({name,sec,qty}) => ({name,sec,qty}));
@@ -252,16 +319,16 @@ function addToList(name, sec, qty=1){
 function ensureSection(name){
   const ex = allSections().find(s => norm(s.name) === norm(name));
   if (ex) return ex.id;
-  const s = {id:'s_'+uid(), name, icon:'🏷️'};
-  S.sections.push(s); save();
+  const s = {id:'s_'+uid(), name, icon:'🏷️', hidden:false, items:[]};
+  S.catalog.push(s); save();
   return s.id;
 }
 
 /* ---------- Lista principale ---------- */
 function rowHTML(it){
   return `<li class="row ${it.done?'done':''}" data-id="${it.id}">
-    <button class="check" data-act="toggle" aria-label="${it.done?'Segna da prendere':'Segna come preso'}">${ic('check')}</button>
-    <span class="name" data-act="toggle">${esc(it.name)}</span>
+    <button class="check" data-act="toggle" aria-label="${it.done?'Segna da prendere':'Segna come preso'}"><span class="dot">${ic('check')}</span></button>
+    <span class="name" data-act="rename">${esc(it.name)}</span>
     <div class="stepper">
       <button data-act="dec" class="${it.qty>1?'':'del'}" aria-label="${it.qty>1?'Diminuisci':'Rimuovi'}">${it.qty>1?ic('minus'):ic('trash')}</button>
       <span class="qty">${it.qty}</span>
@@ -303,6 +370,7 @@ $('#list').addEventListener('click', e => {
   if (act === 'templates') return openTemplates();
   const row = b.closest('.row');
   const it = row && S.list.find(i => i.id === row.dataset.id); if (!it) return;
+  if (act === 'rename') return renameItem(it);
   if (act === 'toggle') it.done = !it.done;
   else if (act === 'inc') it.qty++;
   else if (act === 'dec'){
@@ -315,6 +383,20 @@ $('#list').addEventListener('click', e => {
   }
   save(); render();
 });
+
+async function renameItem(it){
+  const n = await promptText({title:'Rinomina prodotto', value:it.name, ok:'Rinomina'});
+  if (!n || n === it.name) return;
+  if (S.list.some(i => i !== it && norm(i.name) === norm(n))) return toast(`«${n}» è già nella lista`);
+  // Aggiorna anche il catalogo, così la prossima volta lo trovi col nome nuovo
+  const sec = S.catalog.find(s => s.id === it.sec);
+  if (sec){
+    const k = sec.items.findIndex(x => norm(x) === norm(it.name));
+    const dup = norm(n) !== norm(it.name) && sec.items.some(x => norm(x) === norm(n));
+    if (k >= 0){ if (dup) sec.items.splice(k, 1); else sec.items[k] = n; }
+  }
+  it.name = n; save(); render();
+}
 
 /* ---------- Componenti: overlay, menu, dialogo, avviso ---------- */
 function overlay(inner, onClose){
@@ -349,7 +431,7 @@ function promptText({title, message='', value='', placeholder='', ok='Salva'}){
       <input type="text" maxlength="60" enterkeyhint="done" autocapitalize="sentences" placeholder="${esc(placeholder)}" value="${esc(value)}">
       <div class="btns"><button type="button" data-c>Annulla</button><button type="submit">${esc(ok)}</button></div></form>`, () => res(result));
     const f = el.querySelector('form'), inp = f.querySelector('input');
-    inp.focus();
+    inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
     f.onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return inp.focus(); result = v; close(); };
     f.querySelector('[data-c]').onclick = close;
   });
@@ -372,7 +454,7 @@ function openAdd(){
   const body = el.querySelector('.sheet-body'), inp = el.querySelector('input'), clr = el.querySelector('.x'), chips = el.querySelector('.chips');
   el.querySelector('[data-close]').onclick = close;
 
-  const drawChips = () => chips.innerHTML = allSections().filter(s => catalogItems(s.id).length)
+  const drawChips = () => chips.innerHTML = visibleSections().filter(s => s.items.length)
     .map(s => `<button class="chip" data-sec="${s.id}">${s.icon} ${esc(s.name)}</button>`).join('');
   const arow = (name, sec) => {
     const it = findInList(name);
@@ -384,17 +466,21 @@ function openAdd(){
   function draw(){
     const raw = inp.value.trim(), q = norm(raw);
     clr.hidden = !raw;
-    const groups = allSections().map(s => ({s, items:catalogItems(s.id).filter(n => !q || norm(n).includes(q))})).filter(g => g.items.length);
+    const groups = visibleSections().map(s => ({s, items:catalogItems(s.id).filter(n => !q || norm(n).includes(q))})).filter(g => g.items.length);
     let html = '';
     if (q && !groups.some(g => g.items.some(n => norm(n) === q)))
       html += `<ul class="group" style="margin-top:8px"><li class="arow new" data-new><span class="addbtn">${ic('plus')}</span><span class="name">Aggiungi «${esc(raw)}»</span></li></ul>`;
     html += groups.map(g => `<div class="sec-title" data-head="${g.s.id}"><span>${g.s.icon} ${esc(g.s.name)}</span></div>
       <ul class="group">${g.items.map(n => arow(n, g.s.id)).join('')}</ul>`).join('');
+    if (!q && !groups.length)
+      html = `<div class="empty small"><div class="big">🙈</div><h2>Nessuna sezione visibile</h2><p>Puoi mostrarle dal menu ☰ → Sezioni, oppure scrivi qui sopra il nome di un articolo.</p></div>`;
     body.innerHTML = html;
   }
   async function addNew(name){
     if (!name) return;
     inp.blur();
+    const known = findInCatalog(name);   // esiste già (magari in una sezione nascosta)
+    if (known){ addToList(known.name, known.sec); save(); render(); inp.value = ''; draw(); return toast(`«${known.name}» aggiunto`); }
     const choice = await actionSheet({title:`In quale sezione metto «${name}»?`, actions:[
       ...allSections().map(s => ({label:`${s.icon}  ${s.name}`, value:s.id})), {label:'＋ Nuova sezione…', value:'__new'}]});
     if (!choice) return;
@@ -404,7 +490,7 @@ function openAdd(){
       if (!n) return;
       sec = ensureSection(n);
     }
-    if (!S.items.some(i => norm(i.name) === norm(name))) S.items.push({name, sec});
+    sectionById(sec).items.push(name);
     addToList(name, sec); save(); render();
     inp.value = ''; drawChips(); draw();
     toast(`«${name}» aggiunto`);
@@ -424,10 +510,6 @@ function openAdd(){
     if (e.key !== 'Enter') return;
     e.preventDefault();
     const raw = inp.value.trim(); if (!raw) return inp.blur();
-    for (const s of allSections()){
-      const hit = catalogItems(s.id).find(n => norm(n) === norm(raw));
-      if (hit){ addToList(hit, s.id); save(); render(); inp.value = ''; draw(); return toast(`«${hit}» aggiunto`); }
-    }
     addNew(raw);
   };
   clr.onclick = e => { e.preventDefault(); inp.value = ''; draw(); };
@@ -502,11 +584,164 @@ function openTemplates(){
   draw();
 }
 
+/* ---------- Menu ☰ ---------- */
+function openMenu(){
+  const r = $('#btnMenu').getBoundingClientRect();
+  const {el, close} = overlay(`<div class="popmenu" style="top:${Math.round(r.bottom + 6)}px">
+    <button data-m="sections">Sezioni ${ic('sections')}</button>
+    <button data-m="templates">I miei template ${ic('folder')}</button>
+    <div class="gap"></div>
+    <button data-m="export"><span>Esporta backup<small>${S.lastBackup ? 'Ultimo: ' + new Date(S.lastBackup).toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'}) : 'Mai fatto'}</small></span>${ic('export')}</button>
+    <button data-m="import"><span>Importa backup<small>Ripristina da un file</small></span>${ic('import')}</button></div>`);
+  el.classList.add('clear');
+  el.querySelector('.popmenu').onclick = e => {
+    const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return;
+    close();
+    if (m === 'sections') openSections();
+    if (m === 'templates') openTemplates();
+    if (m === 'export') exportBackup();
+    if (m === 'import') { $('#importFile').value = ''; $('#importFile').click(); }
+  };
+}
+
+/* ---------- Backup ---------- */
+function downloadFile(file){
+  const url = URL.createObjectURL(file), a = document.createElement('a');
+  a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+async function exportBackup(){
+  const d = new Date(), pad = n => String(n).padStart(2, '0');
+  const name = `spesa-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
+  const json = JSON.stringify({app:'spesa', version:1, exported:d.toISOString(),
+    data:{list:S.list, templates:S.templates, catalog:S.catalog}}, null, 1);
+  const file = new File([json], name, {type:'application/json'});
+  const done = () => { S.lastBackup = Date.now(); save(); toast('Backup esportato'); };
+  // Su iPhone si apre il menu Condividi: scegli «Salva su File» (o iCloud Drive)
+  if (navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({files:[file]}); done(); }
+    catch(e){ if (e.name !== 'AbortError') { downloadFile(file); done(); } }
+    return;
+  }
+  downloadFile(file); done();
+}
+$('#importFile').onchange = async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  let obj;
+  try { obj = JSON.parse(await f.text()); } catch(_) { return toast('Questo file non è un backup valido'); }
+  const data = obj && obj.app === 'spesa' && obj.data ? obj.data : obj;
+  if (!data || !['list','templates','catalog','sections'].some(k => Array.isArray(data[k]))) return toast('Questo file non è un backup valido');
+  const next = normalize(data);
+  const when = obj.exported ? ' del ' + new Date(obj.exported).toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}) : '';
+  const ok = await actionSheet({title:`Ripristinare il backup${when}?`,
+    message:`Contiene ${plural(next.list.length,'articolo','articoli')} in lista, ${next.templates.length} template e ${plural(next.catalog.length,'sezione','sezioni')}. Sostituirà i dati attuali.`,
+    actions:[{label:'Ripristina backup', value:true, destructive:true}]});
+  if (!ok) return;
+  const prev = S;
+  S = next; S.lastBackup = prev.lastBackup;
+  save(); render();
+  toast('Backup ripristinato', () => { S = prev; save(); render(); });
+};
+
+/* ---------- Gestione sezioni ---------- */
+function openSections(){
+  const {el, close} = overlay(`<div class="sheet full"><div class="grabber"></div>
+    <div class="sheet-head"><h2>Sezioni</h2><button class="link" data-close>Fine</button></div>
+    <div class="sheet-body"><p class="hint">Trascina ${'☰'} per cambiare l'ordine. Tocca il nome per rinominare.
+      Con l'occhio nascondi la sezione in «Aggiungi articoli» (resta comunque qui e nella scelta della sezione).</p>
+      <ul class="group" id="secList"></ul>
+      <button class="btn-secondary wide" data-new>${ic('plus')} Nuova sezione</button></div></div>`, render);
+  el.querySelector('[data-close]').onclick = close;
+  const body = el.querySelector('.sheet-body'), ul = el.querySelector('#secList');
+
+  function draw(){
+    ul.innerHTML = S.catalog.map(s => `<li class="srow ${s.hidden?'off':''}" data-id="${s.id}">
+      <span class="handle" aria-label="Trascina per riordinare">${ic('menu')}</span>
+      <span class="sicon">${s.icon}</span>
+      <span class="name" data-s="rename">${esc(s.name)}<small>${plural(s.items.length,'prodotto','prodotti')}${s.hidden?' · nascosta':''}</small></span>
+      <button class="tool eye" data-s="hide" aria-label="${s.hidden?'Mostra':'Nascondi'}">${ic(s.hidden?'eyeOff':'eye')}</button>
+      <button class="tool del" data-s="del" aria-label="Elimina">${ic('trash')}</button></li>`).join('');
+  }
+
+  body.onclick = async e => {
+    if (e.target.closest('[data-new]')){
+      const n = await promptText({title:'Nuova sezione', placeholder:'Es. Animali', ok:'Crea'});
+      if (!n) return;
+      if (S.catalog.some(s => norm(s.name) === norm(n))) return toast(`Esiste già la sezione «${n}»`);
+      ensureSection(n); draw();
+      return body.scrollTo({top:body.scrollHeight, behavior:'smooth'});
+    }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const s = S.catalog.find(x => x.id === b.closest('.srow').dataset.id); if (!s) return;
+    const act = b.dataset.s;
+    if (act === 'rename'){
+      const n = await promptText({title:'Rinomina sezione', value:s.name, ok:'Rinomina'});
+      if (!n || n === s.name) return;
+      if (S.catalog.some(x => x !== s && norm(x.name) === norm(n))) return toast(`Esiste già la sezione «${n}»`);
+      s.name = n;
+    } else if (act === 'hide'){
+      s.hidden = !s.hidden;
+    } else if (act === 'del'){
+      const inList = S.list.filter(i => i.sec === s.id).length;
+      const ok = await actionSheet({title:`Eliminare «${s.name}»?`,
+        message:`Verrà eliminata insieme ai suoi ${plural(s.items.length,'prodotto','prodotti')} del catalogo.` +
+          (inList ? ` ${inList === 1 ? 'L\'articolo già in lista finirà' : `Gli ${inList} articoli già in lista finiranno`} in «Altro».` : ''),
+        actions:[{label:'Elimina sezione', value:true, destructive:true}]});
+      if (!ok) return;
+      const i = S.catalog.indexOf(s);
+      S.catalog.splice(i, 1); save(); draw(); render();
+      return toast(`Sezione «${s.name}» eliminata`, () => { S.catalog.splice(i, 0, s); save(); draw(); render(); });
+    }
+    save(); draw(); render();
+  };
+
+  // Trascina per riordinare (funziona col dito su iPhone e col mouse)
+  ul.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    e.preventDefault();
+    const row = h.closest('.srow');
+    let startY = e.clientY, lastY = e.clientY, dragging = true;
+    const startScroll = body.scrollTop;
+    row.classList.add('dragging');
+    try { h.setPointerCapture(e.pointerId); } catch(_) {}
+    const step = () => {
+      let dy = lastY - startY + (body.scrollTop - startScroll);
+      let prev = row.previousElementSibling, next = row.nextElementSibling;
+      // si spostano le righe vicine, mai quella trascinata (altrimenti il browser perde il dito)
+      while (prev && dy < -prev.offsetHeight / 2){ ul.insertBefore(prev, row.nextElementSibling); startY -= prev.offsetHeight; dy += prev.offsetHeight; prev = row.previousElementSibling; }
+      while (next && dy > next.offsetHeight / 2){ ul.insertBefore(next, row); startY += next.offsetHeight; dy -= next.offsetHeight; next = row.nextElementSibling; }
+      row.style.transform = `translateY(${dy}px)`;
+    };
+    const tick = () => {
+      if (!dragging) return;
+      const r = body.getBoundingClientRect();
+      if (lastY < r.top + 60) body.scrollTop -= 7;
+      else if (lastY > r.bottom - 60) body.scrollTop += 7;
+      step(); requestAnimationFrame(tick);
+    };
+    const move = ev => { lastY = ev.clientY; };
+    const end = () => {
+      if (!dragging) return;
+      step(); dragging = false;
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+      row.style.transform = ''; row.classList.remove('dragging');
+      const order = [...ul.children].map(li => li.dataset.id);
+      S.catalog.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      save(); render();
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    requestAnimationFrame(tick);
+  });
+  draw();
+}
+
 /* ---------- Barra in basso ---------- */
 $('#fab').innerHTML = ic('plus');
 $('#btnClear').innerHTML = ic('trash') + 'Svuota';
 $('#btnSave').innerHTML = ic('bookmark') + 'Salva template';
 $('#btnTpl').innerHTML = ic('folder') + 'Template';
+$('#btnMenu').innerHTML = ic('menu');
+$('#btnMenu').onclick = openMenu;
 $('#fab').onclick = openAdd;
 $('#btnTpl').onclick = openTemplates;
 $('#btnSave').onclick = saveTemplateFlow;
@@ -525,6 +760,7 @@ $('#btnClear').onclick = async () => {
 };
 
 render();
+save();   // salva subito il formato nuovo dei dati
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>

@@ -1,5 +1,5 @@
 // Mantiene l'app disponibile anche senza connessione (es. al supermercato).
-const CACHE = 'spesa-20261219-135122';
+const CACHE = 'spesa-20261219-141959';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
